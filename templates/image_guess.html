@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-container">
+    <h1>Зураг таах тоглоом</h1>
+    <p>Зургийг харж байгаад юу болохыг таагаарай. (Хариуг монголоор бичээрэй.)</p>
+
+    <div class="image-box">
+        <img src="{{ url_for('static', filename='images/' + image_file) }}" alt="Тааврын зураг">
+    </div>
+
+    <p class="hint">Санамж: {{ hint }}</p>
+
+    <form method="POST" class="form-box">
+        <input type="text" name="guess" placeholder="Хариугаа бич..." autocomplete="off">
+        <button type="submit">Таах</button>
+    </form>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <button type="submit" name="new_image" value="1" class="secondary-btn">Шинэ зураг</button>
+    </form>
+</div>
+{% endblock %}

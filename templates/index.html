@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-text">
+        <h1>Python Мини Тоглоомууд</h1>
+        <p>Доорх тоглоомуудаас сонгон шууд тоглоорой. Бүгд Python + Flask дээр ажиллана.</p>
+    </div>
+</div>
+
+<div class="cards-grid">
+    <a class="game-card" href="{{ url_for('guess_number') }}">
+        <h2>1. Санасан тоог таах</h2>
+        <p>Компьютерийн санасан 1–100 хооронд тоог тааж үз!</p>
+    </a>
+    <a class="game-card" href="{{ url_for('rps') }}">
+        <h2>2. Хайч, Чулуу, Даавуу</h2>
+        <p>Классик RPS тоглоом – Чи эсвэл Компьютер? ✂️🪨📄</p>
+    </a>
+    <a class="game-card" href="{{ url_for('image_guess') }}">
+        <h2>3. Зураг таах</h2>
+        <p>Зургийг хараад юу болохыг таагаарай.</p>
+    </a>
+    <a class="game-card" href="{{ url_for('fibonacci') }}">
+        <h2>4. Фибоначчигийн таавар</h2>
+        <p>Фибоначчийн дарааллын дараагийн тоог таа! 🔢</p>
+    </a>
+    <a class="game-card" href="{{ url_for('maze') }}">
+        <h2>5. Төөрдөг байшин</h2>
+        <p>Ханыг тойрч гарц руу хүрэх замаа ол! 🧩</p>
+    </a>
+</div>
+{% endblock %}

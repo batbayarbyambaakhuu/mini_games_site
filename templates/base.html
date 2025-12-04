@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Mini Games" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="{{ url_for('index') }}" class="logo">🎮 Mini Games</a>
+        </div>
+        <div class="nav-right">
+            <a href="{{ url_for('guess_number') }}">Санасан тоог таах</a>
+            <a href="{{ url_for('rps') }}">Хайч Чулуу Даавуу</a>
+            <a href="{{ url_for('image_guess') }}">Зураг таах</a>
+            <a href="{{ url_for('fibonacci') }}">Фибоначчи</a>
+            <a href="{{ url_for('maze') }}">Төөрдөг байшин</a>
+        </div>
+    </nav>
+
+    <main class="content-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <span>© {{ 2025 }} Mini Games – Python + Flask</span>
+    </footer>
+</body>
+</html>

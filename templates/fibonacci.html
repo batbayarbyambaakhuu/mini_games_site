@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-container">
+    <h1>Фибоначчигийн таавар</h1>
+    <p>Дараах Фибоначчийн дарааллын дараагийн тоог таагаарай:</p>
+
+    <div class="fib-sequence">
+        {% for n in sequence %}
+            <span>{{ n }}</span>
+        {% endfor %}
+        <span>?</span>
+    </div>
+
+    <form method="POST" class="form-box">
+        <input type="number" name="guess" placeholder="Дараагийн тоо..." required>
+        <button type="submit">Таах</button>
+    </form>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <button type="submit" name="new_puzzle" value="1" class="secondary-btn">Шинэ бодлого</button>
+    </form>
+</div>
+{% endblock %}

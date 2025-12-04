@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-container">
+    <h1>Төөрдөг байшин</h1>
+    <p>Хөдөлгөөн товчлуураар тоглогчоо удирдаж гарах хаалга (E) руу хүргээрэй.</p>
+
+    <div class="maze-grid">
+        {% for row in maze %}
+            <div class="maze-row">
+                {% for cell in row %}
+                    <div class="maze-cell
+                                {% if cell == '#' %}wall{% endif %}
+                                {% if cell == 'S' %}start{% endif %}
+                                {% if cell == 'E' %}exit{% endif %}
+                                {% if cell == 'P' %}player{% endif %}">
+                        {% if cell == 'P' %}
+                            😊
+                        {% elif cell == 'S' %}
+                            S
+                        {% elif cell == 'E' %}
+                            E
+                        {% elif cell == '#' %}
+                            #
+                        {% else %}
+                            &nbsp;
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="maze-controls">
+        <form method="POST">
+            <div class="maze-control-grid">
+                <button type="submit" name="move" value="up">⬆️</button>
+                <div></div>
+                <button type="submit" name"move" value="left">⬅️</button>
+                <button type="submit" name="move" value="down">⬇️</button>
+                <button type="submit" name="move" value="right">➡️</button>
+            </div>
+        </form>
+        <form method="POST">
+            <button type="submit" name="reset" value="1" class="secondary-btn">
+                Дахин эхлүүлэх
+            </button>
+        </form>
+    </div>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+</div>
+{% endblock %}

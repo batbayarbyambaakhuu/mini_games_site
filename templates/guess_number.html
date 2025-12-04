@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-container">
+    <h1>Санасан тоог таах</h1>
+    <p>Компьютер 1–100 хооронд нэг тоо санасан. Тааж үзээрэй!</p>
+
+    <form method="POST" class="form-box">
+        <input type="number" name="guess" placeholder="Тоо оруул..." required>
+        <button type="submit">Таах</button>
+    </form>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <p class="small-info">Оролдлого: {{ attempts }}</p>
+
+    <form method="POST">
+        <button type="submit" name="new_game" value="1" class="secondary-btn">Шинэ тоглоом эхлүүлэх</button>
+    </form>
+</div>
+{% endblock %}

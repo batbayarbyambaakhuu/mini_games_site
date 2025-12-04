@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-container">
+    <h1>Хайч, Чулуу, Даавуу</h1>
+    <p>Сонголтоо хийгээд Компьютертэй өрсөлдөөрэй!</p>
+
+    <form method="POST" class="rps-form">
+        <button type="submit" name="choice" value="rock">🪨 Чулуу</button>
+        <button type="submit" name="choice" value="paper">📄 Даавуу</button>
+        <button type="submit" name="choice" value="scissors">✂️ Хайч</button>
+    </form>
+
+    {% if user_choice %}
+        <div class="result-box">
+            <p>Чиний сонголт: <strong>{{ user_choice }}</strong></p>
+            <p>Компьютерийн сонголт: <strong>{{ computer_choice }}</strong></p>
+            <p class="message">{{ result }}</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
